@@ -39,7 +39,7 @@
   }
   .auth-box button:hover { background: #334155; }
   .auth-error { color: #dc2626; font-size: 0.85rem; margin-top: 0.5rem; display: none; }
-  #app-content { display: none; }
+  #app-content { display: block; }
 
   .header {
     background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
@@ -133,15 +133,6 @@
 </head>
 <body>
 
-<div id="auth-gate">
-  <div class="auth-box">
-    <h1>SGX Sentiment Dashboard</h1>
-    <div class="subtitle">Enter the password to continue</div>
-    <input type="password" id="auth-input" placeholder="Password" autofocus>
-    <button id="auth-btn">Enter</button>
-    <div class="auth-error" id="auth-error">Incorrect password</div>
-  </div>
-</div>
 
 <div id="app-content">
 
@@ -1894,5 +1885,6 @@ document.getElementById("auth-input").addEventListener("keydown", e => {
   if (e.key === "Enter") tryAuth();
 });
 </script>
+<script>document.addEventListener("DOMContentLoaded",function(){if(typeof initDashboard==="function"){setTimeout(initDashboard,50);}});</script>
 </body>
 </html>
